@@ -1,0 +1,21 @@
+---
+import AboutHeroImage from '../assets/blog-placeholder-about.jpg';
+import Layout from '../layouts/BlogPost.astro';
+---
+
+<Layout
+	title="About"
+	description="このブログと管理人について"
+	pubDate={new Date('2026-11-28')}
+	heroImage={AboutHeroImage}
+>
+	<p>
+		管理人「ぷろていん」が、『ゴシックは魔法乙女〜さっさと契約しなさい！〜』（ゴ魔乙）の
+		プレイ記録を残すための個人ブログです。プレイ日記、イベント感想、編成メモ、
+		スコアアタックの記録を中心に書いていきます。
+	</p>
+	<p>
+		当ブログは個人による非公式ファンブログです。ゲームおよび関連素材の権利は
+		株式会社ケイブに帰属します。公式サイトは https://gomaotsu.jp/ です。
+	</p>
+</Layout>
