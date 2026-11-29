@@ -2,7 +2,13 @@
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import { getCollection } from 'astro:content';
+import FormattedDate from '../components/FormattedDate.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const posts = (await getCollection('blog'))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 5);
 ---
 
 <!doctype html>
@@ -19,11 +25,22 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 			</p>
 			<p>
 				<a href="https://www.youtube.com/@ayame_gomaotsu/shorts" target="_blank" rel="noopener noreferrer">YouTubeではどよアタ動画を投稿しております</a>ので、是非ご覧いただけると励みになります。</p>
+			<h2>最新の記事</h2>
+			<ul>
+				{
+					posts.map((post) => (
+						<li>
+							<FormattedDate date={post.data.pubDate} />　
+							<a href={`/blog/${post.id}/`}>{post.data.title}</a>
+						</li>
+					))
+				}
+			</ul>
 			<p>
 				<a href="/blog/">記事一覧を見る</a> ／ <a href="/about/">このブログについて</a>
 			</p>
 			<p>
-				まずは <a href="/blog/hello-blog/">ゴ魔乙ブログをはじめます</a> からどうぞ。
+				まずは <a href="/blog/hello-blog/">[第一号]ゴ魔乙ブログをはじめます</a> からどうぞ。
 			</p>
 		</main>
 		<Footer />
