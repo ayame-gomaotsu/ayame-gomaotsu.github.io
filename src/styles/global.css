@@ -5,13 +5,15 @@
  */
 
 :root {
-	--accent: #2337ff;
-	--accent-dark: #000d8a;
-	--black: 15, 18, 25;
-	--gray: 96, 115, 159;
-	--gray-light: 229, 233, 240;
-	--gray-dark: 34, 41, 57;
-	--gray-gradient: rgba(var(--gray-light), 50%), #fff;
+	--accent: #ff5ee1;
+	--accent-dark: #d8b45a;
+	--black: 245, 238, 250;
+	--gray: 178, 160, 205;
+	--gray-light: 83, 44, 119;
+	--gray-dark: 238, 230, 248;
+	--gray-gradient: rgba(43, 23, 69, 65%), #1a0b26;
+	--gold: #d8b45a;
+	--crimson: #8e1626;
 	--box-shadow:
 		0 2px 6px rgba(var(--gray), 25%), 0 8px 24px rgba(var(--gray), 33%),
 		0 16px 32px rgba(var(--gray), 33%);
@@ -21,8 +23,10 @@ body {
 	margin: 0;
 	padding: 0;
 	text-align: left;
-	background: linear-gradient(var(--gray-gradient)) no-repeat;
-	background-size: 100% 600px;
+	background-color: #1a0b26;
+	background-image:
+		radial-gradient(ellipse 90% 320px at 50% -60px, rgba(255, 94, 225, 0.16), transparent),
+		repeating-linear-gradient(90deg, #1a0b26 0 56px, #200e33 56px 112px);
 	word-wrap: break-word;
 	overflow-wrap: break-word;
 	color: rgb(var(--gray-dark));
@@ -47,6 +51,10 @@ h6 {
 }
 h1 {
 	font-size: 3.052em;
+	color: var(--gold);
+}
+h2 {
+	color: var(--gold);
 }
 h2 {
 	font-size: 2.441em;
@@ -104,7 +112,7 @@ pre > code {
 	all: unset;
 }
 blockquote {
-	border-left: 4px solid var(--accent);
+	border-left: 4px solid var(--gold);
 	padding: 0 0 0 20px;
 	margin: 0;
 	font-size: 1.333em;
