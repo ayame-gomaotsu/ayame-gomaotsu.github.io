@@ -100,6 +100,25 @@ input {
 }
 table {
 	width: 100%;
+	border-collapse: collapse;
+	margin: 1em 0;
+}
+th,
+td {
+	border: 1px solid rgba(216, 180, 90, 0.3);
+	padding: 0.55em 0.8em;
+	text-align: left;
+}
+th {
+	background: #532c77;
+	color: var(--gold);
+	font-weight: 700;
+}
+td {
+	background: rgba(43, 23, 69, 0.55);
+}
+tbody tr:nth-child(even) td {
+	background: rgba(83, 44, 119, 0.35);
 }
 img {
 	max-width: 100%;
