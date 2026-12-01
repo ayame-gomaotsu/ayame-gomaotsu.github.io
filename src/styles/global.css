@@ -74,6 +74,10 @@ h5 {
 strong,
 b {
 	font-weight: 700;
+	color: #ffcf87;
+	text-shadow:
+		0 0 6px rgba(255, 166, 66, 0.55),
+		0 0 18px rgba(255, 140, 40, 0.3);
 }
 a {
 	color: var(--accent);
