@@ -3,9 +3,15 @@ import { type CollectionEntry, getCollection, render } from 'astro:content';
 import BlogPost from '../../layouts/BlogPost.astro';
 
 export async function getStaticPaths() {
-	const posts = (await getCollection('blog')).sort(
-		(a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf(),
-	);
+	// 同日公開の記事は「第N号」の小さい方を前記事に（一覧の並びと一致させる）
+	const issueNo = (title: string) => {
+		const m = title.match(/第(\d+)号/);
+		return m ? parseInt(m[1], 10) : 0;
+	};
+	const posts = (await getCollection('blog')).sort((a, b) => {
+		const d = a.data.pubDate.valueOf() - b.data.pubDate.valueOf();
+		return d !== 0 ? d : issueNo(a.data.title) - issueNo(b.data.title);
+	});
 	return posts.map((post, i) => ({
 		params: { slug: post.id },
 		props: {
