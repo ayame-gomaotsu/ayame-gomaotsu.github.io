@@ -6,8 +6,17 @@ import { getCollection } from 'astro:content';
 import FormattedDate from '../components/FormattedDate.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
+// 同日公開の記事は「第N号」の大きい方を上に（記事一覧とそろえる）
+const issueNo = (title: string) => {
+	const m = title.match(/第(\d+)号/);
+	return m ? parseInt(m[1], 10) : 0;
+};
+
 const posts = (await getCollection('blog'))
-	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.sort((a, b) => {
+		const d = b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
+		return d !== 0 ? d : issueNo(b.data.title) - issueNo(a.data.title);
+	})
 	.slice(0, 5);
 ---
 
@@ -15,6 +24,42 @@ const posts = (await getCollection('blog'))
 <html lang="ja">
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<style>
+			.latest {
+				list-style: none;
+				margin: 0 0 1.5rem;
+				padding: 0;
+				display: flex;
+				flex-direction: column;
+				gap: 0.75rem;
+			}
+			.latest a {
+				display: block;
+				box-sizing: border-box;
+				background: #2b1147;
+				border: 1px solid var(--gold, #d8b45a);
+				border-radius: 12px;
+				padding: 0.9rem 1rem;
+				text-decoration: none;
+				transition: 0.2s ease;
+			}
+			.latest a:hover {
+				box-shadow: 0 0 14px rgba(216, 180, 90, 0.45);
+			}
+			.latest .date {
+				display: block;
+				font-size: 0.85em;
+				color: rgb(var(--gray));
+			}
+			.latest .title {
+				color: rgb(var(--black));
+				font-weight: 700;
+				line-height: 1.4;
+			}
+			.latest a:hover .title {
+				color: rgb(var(--accent));
+			}
+		</style>
 	</head>
 	<body>
 		<Header />
@@ -26,12 +71,16 @@ const posts = (await getCollection('blog'))
 			<p>
 				<a href="https://www.youtube.com/@ayame_gomaotsu/shorts" target="_blank" rel="noopener noreferrer">YouTubeではどよアタ動画を投稿しております</a>ので、是非ご覧いただけると励みになります。</p>
 			<h2>最新の記事</h2>
-			<ul>
+			<ul class="latest">
 				{
 					posts.map((post) => (
 						<li>
-							<FormattedDate date={post.data.pubDate} />　
-							<a href={`/blog/${post.id}/`}>{post.data.title}</a>
+							<a href={`/blog/${post.id}/`}>
+								<span class="date">
+									<FormattedDate date={post.data.pubDate} />
+								</span>
+								<span class="title">{post.data.title}</span>
+							</a>
 						</li>
 					))
 				}
@@ -40,7 +89,7 @@ const posts = (await getCollection('blog'))
 				<a href="/blog/">記事一覧を見る</a> ／ <a href="/about/">このブログについて</a>
 			</p>
 			<p>
-				まずは <a href="/blog/hello-blog/">[第1号]ゴ魔乙ブログをはじめます</a> からどうぞ。
+				まずは <a href="/blog/2026/2026-11/hello-blog/">[第1号]ゴ魔乙ブログをはじめます</a> からどうぞ。
 			</p>
 		</main>
 		<Footer />
