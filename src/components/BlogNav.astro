@@ -1,0 +1,21 @@
+---
+const path = Astro.url.pathname;
+const items = [
+	{ href: '/blog/', label: '記事一覧' },
+	{ href: '/blog/tags/', label: 'タグ' },
+	{ href: '/blog/archive/', label: 'アーカイブ' },
+	{ href: '/blog/search/', label: '検索' },
+];
+const isActive = (href: string) =>
+	href === '/blog/' ? path === '/blog/' : path.startsWith(href);
+---
+
+<nav class="blog-nav" aria-label="ブログ内メニュー">
+	{
+		items.map((item) => (
+			<a href={item.href} class={isActive(item.href) ? 'active' : undefined}>
+				{item.label}
+			</a>
+		))
+	}
+</nav>

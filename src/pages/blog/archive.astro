@@ -1,10 +1,11 @@
 ---
 import { getCollection } from 'astro:content';
-import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
-import FormattedDate from '../components/FormattedDate.astro';
-import Header from '../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import BlogNav from '../../components/BlogNav.astro';
+import Header from '../../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
 
 const issueNo = (title: string) => {
 	const m = title.match(/第(\d+)号/);
@@ -31,13 +32,14 @@ for (const post of posts) {
 	<body>
 		<Header />
 		<main>
+			<BlogNav />
 			<h1>年月別アーカイブ</h1>
 			{
-				[...groups.entries()].map(([label, group]) => (
-					<section>
-						<h2>
+				[...groups.entries()].map(([label, group], i) => (
+					<details class="archive-group" open={i === 0}>
+						<summary>
 							{label}（{group.length}件）
-						</h2>
+						</summary>
 						<ul class="post-list">
 							{group.map((post) => (
 								<li>
@@ -48,7 +50,7 @@ for (const post of posts) {
 								</li>
 							))}
 						</ul>
-					</section>
+					</details>
 				))
 			}
 		</main>

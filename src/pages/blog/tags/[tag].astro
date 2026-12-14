@@ -1,10 +1,11 @@
 ---
 import { getCollection } from 'astro:content';
-import BaseHead from '../../components/BaseHead.astro';
-import Footer from '../../components/Footer.astro';
-import FormattedDate from '../../components/FormattedDate.astro';
-import Header from '../../components/Header.astro';
-import { SITE_TITLE } from '../../consts';
+import BaseHead from '../../../components/BaseHead.astro';
+import Footer from '../../../components/Footer.astro';
+import FormattedDate from '../../../components/FormattedDate.astro';
+import BlogNav from '../../../components/BlogNav.astro';
+import Header from '../../../components/Header.astro';
+import { SITE_TITLE } from '../../../consts';
 
 export async function getStaticPaths() {
 	const posts = await getCollection('blog');
@@ -36,8 +37,9 @@ const posts = (await getCollection('blog'))
 	<body>
 		<Header />
 		<main>
+			<BlogNav />
 			<h1>タグ「{tag}」の記事</h1>
-			<p><a href="/tags/">← タグ一覧へ</a></p>
+			<p><a href="/blog/tags/">← タグ一覧へ</a></p>
 			<ul class="post-list">
 				{
 					posts.map((post) => (

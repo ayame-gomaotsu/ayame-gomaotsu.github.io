@@ -101,7 +101,7 @@ const toc = (headings ?? []).filter((h) => h.depth === 2 || h.depth === 3);
 								<ul class="tag-chips" data-pagefind-ignore>
 									{tags.map((tag) => (
 										<li>
-											<a class="tag-chip" href={`/tags/${encodeURIComponent(tag)}/`}>
+											<a class="tag-chip" href={`/blog/tags/${encodeURIComponent(tag)}/`}>
 												{tag}
 											</a>
 										</li>
