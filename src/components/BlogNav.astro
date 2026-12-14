@@ -2,9 +2,7 @@
 const path = Astro.url.pathname;
 const items = [
 	{ href: '/blog/', label: '記事一覧' },
-	{ href: '/blog/tags/', label: 'タグ' },
 	{ href: '/blog/archive/', label: 'アーカイブ' },
-	{ href: '/blog/search/', label: '検索' },
 ];
 const isActive = (href: string) =>
 	href === '/blog/' ? path === '/blog/' : path.startsWith(href);
