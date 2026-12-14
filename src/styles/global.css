@@ -359,3 +359,37 @@ hr {
 	margin: 0.75em 0 0;
 	opacity: 0.8;
 }
+
+/* --- タグ複数選択フィルタ (2026-12-15) --- */
+button.tag-chip {
+	font: inherit;
+	cursor: pointer;
+}
+.tag-chip.selected {
+	background: #532c77;
+	border-color: var(--gold, #d8b45a);
+	color: #ffcf87;
+	font-weight: 700;
+	box-shadow: 0 0 10px rgba(216, 180, 90, 0.5);
+}
+.tag-chip.selected::before {
+	content: '✓ ';
+}
+.filter-status {
+	margin: 0 0 1em;
+	font-size: 0.95em;
+}
+#filter-clear {
+	margin-left: 0.75em;
+	padding: 0.15em 0.8em;
+	border: 1px solid rgba(216, 180, 90, 0.55);
+	border-radius: 999px;
+	background: transparent;
+	color: var(--gold, #d8b45a);
+	font: inherit;
+	font-size: 0.9em;
+	cursor: pointer;
+}
+#filter-clear:hover {
+	background: rgba(83, 44, 119, 0.7);
+}

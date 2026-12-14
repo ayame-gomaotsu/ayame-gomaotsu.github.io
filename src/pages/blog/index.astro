@@ -38,7 +38,7 @@ const allTags = [...tagCounts.entries()].sort(
 			main {
 				width: 960px;
 			}
-			ul {
+			.post-cards {
 				display: flex;
 				flex-wrap: wrap;
 				gap: 2rem;
@@ -46,30 +46,30 @@ const allTags = [...tagCounts.entries()].sort(
 				margin: 0;
 				padding: 0;
 			}
-			ul li {
+			.post-cards li {
 				width: calc(50% - 1rem);
 				display: flex;
 			}
-			ul li * {
+			.post-cards li * {
 				text-decoration: none;
 				transition: 0.2s ease;
 			}
-			ul li:first-child {
+			.post-cards li:first-child {
 				width: 100%;
 				margin-bottom: 1rem;
 				text-align: center;
 			}
-			ul li:first-child img {
+			.post-cards li:first-child img {
 				width: 100%;
 			}
-			ul li:first-child .title {
+			.post-cards li:first-child .title {
 				font-size: 2.369rem;
 			}
-			ul li img {
+			.post-cards li img {
 				margin-bottom: 0.5rem;
 				border-radius: 12px;
 			}
-			ul li a {
+			.post-cards li a {
 				display: block;
 				flex: 1;
 				box-sizing: border-box;
@@ -78,7 +78,7 @@ const allTags = [...tagCounts.entries()].sort(
 				border-radius: 12px;
 				padding: 1.25rem 1rem;
 			}
-			ul li a:hover {
+			.post-cards li a:hover {
 				box-shadow: 0 0 14px rgba(216, 180, 90, 0.45);
 			}
 			.title {
@@ -90,27 +90,35 @@ const allTags = [...tagCounts.entries()].sort(
 				margin: 0;
 				color: rgb(var(--gray));
 			}
-			ul li a:hover h4,
-			ul li a:hover .date {
+			.post-cards li a:hover h4,
+			.post-cards li a:hover .date {
 				color: rgb(var(--accent));
 			}
-			ul a:hover img {
+			.post-cards a:hover img {
 				box-shadow: var(--box-shadow);
 			}
 			@media (max-width: 720px) {
-				ul {
+				.post-cards {
 					gap: 0.5em;
 				}
-				ul li {
+				.post-cards li {
 					width: 100%;
 					text-align: center;
 				}
-				ul li:first-child {
+				.post-cards li:first-child {
 					margin-bottom: 0;
 				}
-				ul li:first-child .title {
+				.post-cards li:first-child .title {
 					font-size: 1.563em;
 				}
+			}
+			.post-cards.filtering li:first-child {
+				width: calc(50% - 1rem);
+				margin-bottom: 0;
+				text-align: left;
+			}
+			.post-cards.filtering li:first-child .title {
+				font-size: 1.563em;
 			}
 		</style>
 	</head>
@@ -131,19 +139,26 @@ const allTags = [...tagCounts.entries()].sort(
 				{
 					allTags.map(([tag, count]) => (
 						<li>
-							<a class="tag-chip" href={`/blog/tags/${encodeURIComponent(tag)}/`}>
+							<button type="button" class="tag-chip tag-filter" data-tag={tag} aria-pressed="false">
 								{tag}
 								<span class="tag-count">{count}</span>
-							</a>
+							</button>
 						</li>
 					))
 				}
 			</ul>
+			<p id="filter-status" class="filter-status" hidden>
+				<span id="filter-status-text"></span>
+				<button type="button" id="filter-clear">絞り込みを解除</button>
+			</p>
+			<p id="filter-empty" class="filter-status" hidden>
+				選択したタグ全部に当てはまる記事はありません
+			</p>
 			<section>
-				<ul>
+				<ul class="post-cards" id="post-cards">
 					{
 						posts.map((post) => (
-							<li>
+							<li data-tags={(post.data.tags ?? []).join('|')}>
 								<a href={`/blog/${post.id}/`}>
 									{post.data.heroImage && (
 										<Image width={720} height={360} src={post.data.heroImage} alt="" />
@@ -194,6 +209,52 @@ const allTags = [...tagCounts.entries()].sort(
 							'</ul>'
 						: '<p class="search-none">「' + esc(q) + '」の検索結果はありません</p>';
 				}, 250);
+			});
+
+			// タグ複数選択フィルタ（AND条件）
+			const chips = [...document.querySelectorAll('.tag-filter')];
+			const cards = [...document.querySelectorAll('#post-cards > li')];
+			const list = document.getElementById('post-cards');
+			const status = document.getElementById('filter-status');
+			const statusText = document.getElementById('filter-status-text');
+			const empty = document.getElementById('filter-empty');
+			const selected = new Set();
+			const applyFilter = () => {
+				let shown = 0;
+				for (const card of cards) {
+					const tags = (card.dataset.tags || '').split('|').filter(Boolean);
+					const ok = [...selected].every((tag) => tags.includes(tag));
+					card.style.display = ok ? '' : 'none';
+					if (ok) shown++;
+				}
+				list.classList.toggle('filtering', selected.size > 0);
+				status.hidden = selected.size === 0;
+				empty.hidden = !(selected.size > 0 && shown === 0);
+				statusText.textContent =
+					'絞り込み中：' + [...selected].join(' ＋ ') + '（' + shown + '件）';
+			};
+			for (const chip of chips) {
+				chip.addEventListener('click', () => {
+					const tag = chip.dataset.tag;
+					if (selected.has(tag)) {
+						selected.delete(tag);
+						chip.classList.remove('selected');
+						chip.setAttribute('aria-pressed', 'false');
+					} else {
+						selected.add(tag);
+						chip.classList.add('selected');
+						chip.setAttribute('aria-pressed', 'true');
+					}
+					applyFilter();
+				});
+			}
+			document.getElementById('filter-clear').addEventListener('click', () => {
+				selected.clear();
+				for (const chip of chips) {
+					chip.classList.remove('selected');
+					chip.setAttribute('aria-pressed', 'false');
+				}
+				applyFilter();
 			});
 		</script>
 	</body>
