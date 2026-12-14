@@ -173,3 +173,94 @@ hr {
 	/* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
 	white-space: nowrap;
 }
+
+/* --- タグ・目次・アーカイブ・検索・読了バー (2026-12-14) --- */
+#reading-progress {
+	position: fixed;
+	top: 0;
+	left: 0;
+	height: 4px;
+	width: 0;
+	background: linear-gradient(90deg, #ff5ee1, var(--gold, #d8b45a));
+	z-index: 1000;
+}
+.tag-chips,
+.tag-cloud {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5em;
+	list-style: none;
+	margin: 0.5em 0;
+	padding: 0;
+}
+.tag-chips {
+	justify-content: center;
+}
+.tag-chip {
+	display: inline-block;
+	padding: 0.15em 0.8em;
+	border: 1px solid rgba(216, 180, 90, 0.55);
+	border-radius: 999px;
+	background: rgba(43, 23, 69, 0.7);
+	color: var(--gold, #d8b45a);
+	font-size: 0.85em;
+	text-decoration: none;
+}
+.tag-chip:hover {
+	background: rgba(83, 44, 119, 0.8);
+	box-shadow: 0 0 10px rgba(216, 180, 90, 0.4);
+}
+.tag-count {
+	margin-left: 0.4em;
+	opacity: 0.75;
+	font-size: 0.9em;
+}
+.toc {
+	border: 1px solid rgba(216, 180, 90, 0.4);
+	border-radius: 12px;
+	background: rgba(43, 23, 69, 0.55);
+	padding: 1em 1.25em;
+	margin: 1.5em 0;
+}
+.toc-title {
+	margin: 0 0 0.5em;
+	color: var(--gold, #d8b45a);
+	font-weight: 700;
+}
+.toc ul {
+	margin: 0;
+	padding-left: 1.2em;
+}
+.toc li {
+	margin: 0.25em 0;
+}
+.toc .toc-depth-3 {
+	margin-left: 1.2em;
+	font-size: 0.92em;
+}
+.post-list {
+	list-style: none;
+	padding: 0;
+}
+.post-list li {
+	display: flex;
+	justify-content: space-between;
+	gap: 1em;
+	padding: 0.5em 0;
+	border-bottom: 1px solid rgba(216, 180, 90, 0.18);
+}
+.post-list .post-date {
+	white-space: nowrap;
+	opacity: 0.75;
+	font-size: 0.9em;
+}
+:root {
+	--pagefind-ui-primary: #ff5ee1;
+	--pagefind-ui-text: #f2ecfb;
+	--pagefind-ui-background: #2b1745;
+	--pagefind-ui-border: rgba(216, 180, 90, 0.45);
+	--pagefind-ui-tag: #532c77;
+	--pagefind-ui-border-width: 1px;
+	--pagefind-ui-border-radius: 8px;
+	--pagefind-ui-font: inherit;
+}

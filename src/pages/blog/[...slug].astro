@@ -31,9 +31,9 @@ type Props = {
 };
 
 const { post, prevPost, nextPost } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 ---
 
-<BlogPost {...post.data} prevPost={prevPost} nextPost={nextPost}>
+<BlogPost {...post.data} prevPost={prevPost} nextPost={nextPost} headings={headings}>
 	<Content />
 </BlogPost>

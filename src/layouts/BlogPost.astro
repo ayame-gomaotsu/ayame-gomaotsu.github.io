@@ -9,14 +9,17 @@ import Header from '../components/Header.astro';
 type Props = CollectionEntry<'blog'>['data'] & {
 	prevPost?: { id: string; title: string } | null;
 	nextPost?: { id: string; title: string } | null;
+	headings?: { depth: number; slug: string; text: string }[];
 };
 
-const { title, description, pubDate, updatedDate, heroImage, prevPost, nextPost } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, tags, prevPost, nextPost, headings } =
+	Astro.props;
+const toc = (headings ?? []).filter((h) => h.depth === 2 || h.depth === 3);
 ---
 
-<html lang="en">
+<html lang="ja">
 	<head>
-		<BaseHead title={title} description={description} />
+		<BaseHead title={title} description={description} image={heroImage} />
 		<style>
 			main {
 				width: calc(100% - 2em);
@@ -75,13 +78,14 @@ const { title, description, pubDate, updatedDate, heroImage, prevPost, nextPost 
 	</head>
 
 	<body>
+		<div id="reading-progress" aria-hidden="true"></div>
 		<Header />
 		<main>
 			<article>
 				<div class="hero-image">
 					{heroImage && <Image width={1020} height={510} src={heroImage} alt="" />}
 				</div>
-				<div class="prose">
+				<div class="prose" data-pagefind-body>
 					<div class="title">
 						<div class="date">
 							<FormattedDate date={pubDate} />
@@ -92,11 +96,38 @@ const { title, description, pubDate, updatedDate, heroImage, prevPost, nextPost 
 							)}
 						</div>
 						<h1>{title}</h1>
+						{
+							tags && tags.length > 0 && (
+								<ul class="tag-chips" data-pagefind-ignore>
+									{tags.map((tag) => (
+										<li>
+											<a class="tag-chip" href={`/tags/${encodeURIComponent(tag)}/`}>
+												{tag}
+											</a>
+										</li>
+									))}
+								</ul>
+							)
+						}
 						<hr />
 					</div>
+					{
+						toc.length >= 2 && (
+							<nav class="toc" data-pagefind-ignore aria-label="目次">
+								<p class="toc-title">目次</p>
+								<ul>
+									{toc.map((h) => (
+										<li class={`toc-depth-${h.depth}`}>
+											<a href={`#${h.slug}`}>{h.text}</a>
+										</li>
+									))}
+								</ul>
+							</nav>
+						)
+					}
 					<slot />
 					{(prevPost || nextPost) && (
-						<nav class="prev-next">
+						<nav class="prev-next" data-pagefind-ignore>
 							{prevPost && (
 								<a href={`/blog/${prevPost.id}/`}>← 前の記事：{prevPost.title}</a>
 							)}
@@ -109,5 +140,18 @@ const { title, description, pubDate, updatedDate, heroImage, prevPost, nextPost 
 			</article>
 		</main>
 		<Footer />
+		<script is:inline>
+			(() => {
+				const bar = document.getElementById('reading-progress');
+				if (!bar) return;
+				const update = () => {
+					const el = document.documentElement;
+					const max = el.scrollHeight - el.clientHeight;
+					bar.style.width = (max > 0 ? (el.scrollTop / max) * 100 : 0) + '%';
+				};
+				document.addEventListener('scroll', update, { passive: true });
+				update();
+			})();
+		</script>
 	</body>
 </html>

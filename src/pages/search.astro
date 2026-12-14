@@ -1,0 +1,44 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang="ja">
+	<head>
+		<BaseHead title={`検索 | ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
+		<link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>記事検索</h1>
+			<div id="search"></div>
+		</main>
+		<Footer />
+		<script src="/pagefind/pagefind-ui.js" is:inline></script>
+		<script is:inline>
+			window.addEventListener('DOMContentLoaded', () => {
+				new PagefindUI({
+					element: '#search',
+					showSubResults: true,
+					translations: {
+						placeholder: 'キーワードを入力',
+						clear_search: 'クリア',
+						load_more: 'もっと見る',
+						search_label: '記事を検索',
+						filters_label: 'フィルター',
+						zero_results: '「[SEARCH_TERM]」の検索結果はありません',
+						many_results: '「[SEARCH_TERM]」の検索結果：[COUNT]件',
+						one_result: '「[SEARCH_TERM]」の検索結果：1件',
+						alt_search: '「[SEARCH_TERM]」の結果はありません。代わりに「[DIFFERENT_TERM]」の結果を表示しています',
+						search_suggestion: '「[SEARCH_TERM]」の結果はありません。次の検索をお試しください：',
+						searching: '「[SEARCH_TERM]」を検索中…',
+					},
+				});
+			});
+		</script>
+	</body>
+</html>
