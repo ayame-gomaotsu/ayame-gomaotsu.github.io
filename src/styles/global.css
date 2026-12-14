@@ -307,3 +307,51 @@ hr {
 .archive-group summary:hover {
 	text-shadow: 0 0 8px rgba(255, 166, 66, 0.5);
 }
+
+/* --- 記事一覧上部の検索窓 (2026-12-15) --- */
+.blog-search {
+	margin: 0 0 1em;
+}
+.blog-search input {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 0.7em 1em;
+	border: 1px solid rgba(216, 180, 90, 0.5);
+	border-radius: 999px;
+	background: rgba(43, 23, 69, 0.7);
+	color: inherit;
+	font-size: 1em;
+}
+.blog-search input:focus {
+	outline: none;
+	border-color: var(--gold, #d8b45a);
+	box-shadow: 0 0 12px rgba(216, 180, 90, 0.45);
+}
+.search-results {
+	list-style: none;
+	margin: 0.75em 0 0;
+	padding: 0.5em 1em;
+	border: 1px solid rgba(216, 180, 90, 0.35);
+	border-radius: 12px;
+	background: rgba(43, 23, 69, 0.55);
+}
+.search-results li {
+	padding: 0.5em 0;
+	border-bottom: 1px solid rgba(216, 180, 90, 0.15);
+}
+.search-results li:last-child {
+	border-bottom: none;
+}
+.search-results p {
+	margin: 0.25em 0 0;
+	font-size: 0.9em;
+	opacity: 0.85;
+}
+.search-results mark {
+	background: rgba(255, 94, 225, 0.35);
+	color: inherit;
+}
+.search-none {
+	margin: 0.75em 0 0;
+	opacity: 0.8;
+}
