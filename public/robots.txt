@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ayame-gomaotsu.github.io/sitemap-index.xml
