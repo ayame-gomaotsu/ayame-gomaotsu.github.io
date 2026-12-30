@@ -22,4 +22,4 @@ if (-not $message) {
 
 git commit -m $message
 git push
-Write-Host "push 完了。公開側の確認は Muse に声をかけてね。"
+Write-Host "push 完了！"
